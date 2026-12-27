@@ -1,0 +1,49 @@
+// Source: https://plabsfill.com/bluetooth/theme/LS110600/atari2026va12.htm
+function mvx(){
+
+
+if(eLoop.checked = 'true' && steps.value >= 0 ){;status=x;}
+if(o <= Math.floor(eval(stpEnd.value) / eval(steps.value))){o = o+eval(eval(stpStart.value)+eval(steps.value));m='bn'+o;oo.innerText=o;ob=ob+1;isId +=1;u+=1;
+             iu = u*3;zx=zx+1*2;
+             i = i-eval(steps.value);
+              iCount += 3.1415;
+                                  rad = iCount * deg2radians;
+with(Math){      costheta = cos(rad);
+                                  sintheta = sin(rad);
+                                         x = x + costheta;
+                                         y = y + sintheta;
+  if(chk.checked == true){
+document.getElementById(m).style.zIndex = o;
+
+if(clor.value.substring(1, 4)=='rgb'){
+document.getElementById(m).innerHTML=eval(itext.value);
+document.getElementById(m).style.fontSize='14pt';
+document.getElementById(m).style.color = eval(clor.value);
+//document.getElementById(m).style.width = eval(wL.value); document.getElementById(m).style.height = eval(hT.value);
+}  
+
+if(clor.value.substring(3,7)=='blue'){
+document.getElementById(m).innerHTML = "<img id='io"+ob+"' src='"+eval(clor.value)+"' width='"+eval(wL.value)+
+                                       "' height='"+eval(hT.value)+"'>";}
+if(clor.value.substring(1,5)=='http'){
+document.getElementById(m).innerHTML = "<img id='io"+ob+"' src='"+eval(clor.value)+"' width='"+eval(wL.value)+
+                                       "' height='"+eval(hT.value)+"'>";} 
+if(clor.value.substring(0,8)=='deck0001'){
+document.getElementById(m).innerHTML='<img src='+eval(itext.value)+' style="width:'+eval(wL.value)+';height:'+eval(hT.value)+';">';
+document.getElementById(m).style.fontSize='14pt';} 
+if(clor.value.substring(0,6)=='tv0001'){
+document.getElementById(m).innerHTML='<img src='+eval(itext.value)+' style="width:'+eval(wL.value)+';height:'+eval(hT.value)+';">';
+document.getElementById(m).style.fontSize='14pt';}
+
+
+
+
+
+
+
+document.getElementById(m).style.top = eval(scodeY.value);
+document.getElementById(m).style.left = eval(scodeX.value);
+isIndex[isId]=round(eval(m).style.top.substring(0,eval(m).style.top.length-2))+','+round(eval(m).style.left.substring(0,eval(m).style.left.length-2))+','+round(eval(m).style.left.substring(0,eval(m).style.left.length-2));
+}};setTimeout("mvx()", xtimer.value);
+}else{o = 0;x = 0;i = 600;y = 0;ob = 0;u=0;iu=600;zx=0;}
+}
