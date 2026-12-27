@@ -1,0 +1,10 @@
+{
+  "name": "funebra-engine-benchmark-va12",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@sparticuz/chromium": "143.0.4",
+    "p5": "2.4.0",
+    "three": "0.188.0"
+  }
+}

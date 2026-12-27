@@ -1,0 +1,82 @@
+{
+  "data": {
+    "accepted": true,
+    "attributes": {
+      "alpha": false,
+      "antialias": false,
+      "depth": false,
+      "desynchronized": true,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "default",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "chromium": "143.0.7499.0",
+    "positions": 22200,
+    "closed": 600,
+    "screen": [
+      {
+        "frame": 0,
+        "hits": 600,
+        "ink": 4301,
+        "outside": 0
+      },
+      {
+        "frame": 5,
+        "hits": 600,
+        "ink": 4295,
+        "outside": 0
+      },
+      {
+        "frame": 20,
+        "hits": 600,
+        "ink": 4157,
+        "outside": 0
+      }
+    ],
+    "coordsSHA256": "88d3e6114fdee7e427f9b461e90e5b8128e7b789cd4482cf8ccac57c4bedd60e",
+    "eligible": true
+  },
+  "canvas": {
+    "accepted": true,
+    "attributes": {
+      "alpha": false,
+      "antialias": false,
+      "depth": false,
+      "desynchronized": true,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "default",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "chromium": "143.0.7499.0",
+    "positions": 22200,
+    "closed": 600,
+    "screen": [
+      {
+        "frame": 0,
+        "hits": 600,
+        "ink": 4301,
+        "outside": 0
+      },
+      {
+        "frame": 5,
+        "hits": 600,
+        "ink": 4295,
+        "outside": 0
+      },
+      {
+        "frame": 20,
+        "hits": 600,
+        "ink": 4157,
+        "outside": 0
+      }
+    ],
+    "coordsSHA256": "88d3e6114fdee7e427f9b461e90e5b8128e7b789cd4482cf8ccac57c4bedd60e",
+    "eligible": true
+  }
+}

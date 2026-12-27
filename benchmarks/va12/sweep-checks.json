@@ -1,0 +1,42 @@
+{
+  "chromium": "143.0.7499.0",
+  "points": 600,
+  "start": 0,
+  "end": 360,
+  "step": 1,
+  "tolerance": 0.001,
+  "canvasFrames": 361,
+  "canvasPixelsCompared": 94633984,
+  "results": {
+    "geometry98": {
+      "passed": 216600,
+      "maxXYZ": [
+        0.0004998930832016413,
+        0.0004974367116119538,
+        8.881784197001252e-16
+      ],
+      "closed": 600,
+      "coordinateSHA256": "280939fed4f7764d8ebab7079debdc649c973fc243a88b2f1805bdec594112b8"
+    },
+    "motion": {
+      "passed": 216600,
+      "maxXYZ": [
+        1.5236159129017324e-05,
+        1.5202149484139227e-05,
+        1.814328477678373e-06
+      ],
+      "closed": 600,
+      "coordinateSHA256": "4c8b19b04c0a8533160f9db6aeb7284ca487fff5ae2fb8a1bec474c72d76aafc"
+    },
+    "pixels": {
+      "passed": 216600,
+      "maxXYZ": [
+        3.410605131648481e-13,
+        5.115907697472721e-13,
+        8.881784197001252e-16
+      ],
+      "closed": 600,
+      "coordinateSHA256": "cbfc30424f5a8df9365981abdb9026ec023d1670c488e829075e13f9ffecb705"
+    }
+  }
+}
