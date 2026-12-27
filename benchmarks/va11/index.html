@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d32">
+  <title>FUNEBRA™ Engine Benchmark va11 · Geometry98 and Atari</title>
+  <meta name="description" content="Reproduce a 1:2 figure-eight benchmark comparing Geometry98, Atari, p5.js, GeoGebra and Three.js in Chromium. Download timings, coordinates, a TouchDesigner test and source code.">
+  <meta property="og:title" content="FUNEBRA™ Engine Benchmark va11">
+  <meta property="og:description" content="Geometry98 va11 versus va01, Atari, p5.js, GeoGebra and Three.js. Explore 9,072 primary intervals and 2,304 repeat observations.">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="https://github.com/funebra/math-art-engine"><svg viewBox="0 0 56 34" width="46" height="28" aria-hidden="true"><path d="M28 17C15 -3 3 2 3 17S16 37 28 17 53 -3 53 17 40 37 28 17" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray=".1 5"/></svg>FUNEBRA<sup>™</sup></a>
+    <nav aria-label="Report"><a href="#results">Results</a><a href="#repeat">600 BN</a><a href="#methods">Method</a><a href="https://github.com/funebra/math-art-engine/tree/main/benchmarks/va11">Source ↗</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><span class="orb"></span> pLabs Entertainment &nbsp; / &nbsp; 27 Dec 2026</div>
+      <h1>Engine Benchmark <small>va11</small></h1>
+      <p>Can Geometry98 beat Three.js at 600 points? Compare an editable BN sweep and a WebGL point preview with the same figure eight, clock and tolerance.</p>
+      <div class="spec">Chromium 143 &nbsp;·&nbsp; Linux x86-64 &nbsp;·&nbsp; SwiftShader</div>
+    </div>
+    <div class="plot">
+      <svg viewBox="0 0 500 248" role="img" aria-label="Reference figure eight at the chosen point count and phase" id="curve"></svg>
+      <div class="dial"><label for="phase">1:2 phase</label><input id="phase" type="range" min="0" max="36" step="1" value="0"><output id="deg" for="phase">0°</output></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Read the <a href="README.md">written results</a> or open the <a href="data/scores.csv">scores CSV</a>. Interactive controls require JavaScript.</noscript>
+  <section id="results">
+    <div class="heading">
+      <h2>Geometry98 <span class="versus">va01 → va11</span></h2>
+      <div id="counts" class="switch" role="group" aria-label="Point count">
+        <button data-n="36" aria-pressed="false">36</button><button data-n="201" aria-pressed="false">201</button><button data-n="600" aria-pressed="true">600</button><span>points</span>
+      </div>
+    </div>
+    <p class="intro">At 600 BN, editable va11 beat Three.js on the 20 ms target in both primary runs. Three.js led in both settings in the <a href="#repeat">rotating-order repeat</a>. Each primary result covers 216 intervals and 37 checks per point.</p>
+    <div class="switcher"><span>va11 renderer</span><div class="switch" id="builds" role="group" aria-label="va11 renderer"><button data-build="geometry98" aria-pressed="true">Editable BN</button><button data-build="motion" aria-pressed="false">WebGL preview</button></div></div>
+    <div class="switcher"><span>Canvas setting</span><div class="switch" id="modes" role="group" aria-label="Canvas setting"><button data-mode="data" aria-pressed="true">Default</button><button data-mode="canvas" aria-pressed="false">CPU Canvas 2D</button></div></div>
+    <div class="switcher"><span>Compare with</span><div class="switch" id="refs" role="group" aria-label="Reference run"><button data-ref="published" aria-pressed="true">Published va01</button><button data-ref="rerun" aria-pressed="false">Fresh va01</button><button data-ref="three" aria-pressed="false">Three.js</button></div></div>
+    <p id="compareTitle" class="label"></p>
+    <div id="delta" aria-live="polite"></div>
+    <p id="exact" class="readout"></p>
+    <p class="note">On time means a callback interval of 20 ms or less. The difference between two percentages is in percentage points. Rate and time changes use the unrounded observations. A lower median update time means the browser received the work sooner. The graphics processor can continue drawing after submission.</p>
+    <div class="links"><a href="FUNEBRA-va11-comparisons.csv" download>All changes CSV ↓</a><a href="https://funebra.github.io/math-art-engine/benchmarks/va01/">Published va01 ↗</a><a href="https://plabsfill.com/engine/geometry98/">Try Geometry98 ↗</a></div>
+  </section>
+  <section id="timing">
+    <div class="heading"><h2>On-time intervals</h2><span class="label" id="selection"></span></div>
+    <p class="intro">Higher percentages mean more intervals met the 20 ms target. Editable BN updates the individual elements. WebGL draws the points together while leaving the editor untouched.</p>
+    <div class="panel">
+      <div class="bargrid rowhead"><span>Implementation</span><span>Within 20 ms</span><span>On time</span><span>Calls/s</span><span>JS heap Δ</span></div>
+      <div id="bars"></div>
+      <div class="missing"><strong>TouchDesigner</strong><span>Unmeasured · Requires a supported Windows or macOS GPU host.</span><a href="touchdesigner.py" download>Native test ↓</a></div>
+    </div>
+    <p class="readout" id="insight" aria-live="polite"></p>
+    <p class="note">Calls/s is the observed animation callback rate. Displayed frames and GPU completion were outside this test. JS heap Δ measures retained JavaScript memory above a blank harness after garbage collection. It excludes most native graphics memory.</p>
+    <details>
+      <summary>Inspect all three trials, frame gaps and update time</summary>
+      <div class="scroll"><table><thead><tr><th>Engine</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th><th>95th percentile gap</th><th>Median update</th></tr></thead><tbody id="trials"></tbody></table></div>
+      <p>Each trial has 18 warm-up updates and 72 timed intervals. Median update measures synchronous JavaScript and draw submission. Rendering can continue after that call returns.</p>
+    </details>
+  </section>
+  <section id="repeat">
+    <div class="heading"><h2>600 BN · balanced repeat</h2><a href="paired/frames.csv" download>Repeat timings ↓</a></div>
+    <p class="intro">Did the lead hold up when the test order changed? Each renderer took each position in the running order once, with 72 intervals per block and a fresh page each time. This table uses the Canvas setting selected above.</p>
+    <div id="repeatMode" class="label"></div>
+    <div class="scroll panel"><table><thead><tr><th>Implementation</th><th>On time</th><th>Hits / 288</th><th>Calls/s</th><th>Median update</th><th>Mean update</th><th>Hits in each block / 72</th></tr></thead><tbody id="paired"></tbody></table></div>
+    <p class="readout" id="repeatText"></p>
+    <p class="note">These repeat observations are separate from the primary comparison. A handful of intervals can change the order near the browser’s 60 Hz ceiling. These results apply to the tested browser and host.</p>
+  </section>
+  <section id="combined">
+    <div class="heading"><h2>Both settings at a glance</h2><a href="FUNEBRA-va11-results.csv" download>All scores CSV ↓</a></div>
+    <p class="intro">Each column shows the percentage of intervals within 20 ms. All three Geometry98 rows use fresh measurements. The published va01 observations are available in the comparison above.</p>
+    <div class="scroll panel"><table><thead><tr><th>On time</th><th colspan="3" style="text-align:center">Default Canvas 2D</th><th colspan="3" style="text-align:center">CPU Canvas 2D</th></tr><tr><th>Implementation</th><th>36</th><th>201</th><th>600</th><th>36</th><th>201</th><th>600</th></tr></thead><tbody id="matrix"></tbody></table></div>
+    <p class="note">Submission time, browser scheduling and position accuracy measure different aspects of the same sweep. Individual trials and timings are available above.</p>
+  </section>
+  <section>
+    <div class="heading"><h2>Did the points land correctly?</h2><span class="label" id="checks"></span></div>
+    <p class="intro">We compared every X and Y coordinate with an independent Python calculation at 37 phases. The tolerance was 0.001 logical pixel per axis. The editable painter reports serialized CSS positions. The WebGL preview reads back the uploaded buffer, while Three.js reports its source Float32 array. Closure compares the first and last positions.</p>
+    <div class="scroll panel"><table><thead><tr><th>Implementation</th><th>XY match</th><th>Closure</th><th>Screen hits</th><th>Max error (px)</th><th>OBJ at 201</th></tr></thead><tbody id="accuracy"></tbody></table></div>
+    <p class="note">A screen hit requires a dark pixel within 3 px of the expected center in two captures. The OBJ check uses one shared writer and tests XYZ recovery. Atari’s tested painter supplies X and Y only.</p>
+    <details>
+      <summary>Compare the original screenshots for this selection</summary>
+      <div class="gallery" id="captures"></div>
+      <p>Each link opens the original 512 × 512 screenshot. Native brushes and antialiasing differ. The figure in the page header is a reference drawing.</p>
+    </details>
+  </section>
+  <section id="methods">
+    <h2>What the test measures</h2>
+    <div class="method">
+      <div><h3>One common clock</h3><p>We measured one complete sweep per callback. Both editable versions use <code>paintFrame()</code>. The va01 and va11 editable painters evaluate expressions for each BN. Atari’s <code>mvx()</code> runs with waits drained immediately. Both WebGL implementations upload actual point coordinates and draw one point cloud per update. This isolates the painter from sphere textures, editor UI and network services.</p><p id="delays"></p></div>
+      <div><h3>Two rendering settings</h3><p>Both runs used software WebGL. In the second run, Chromium also disabled accelerated Canvas 2D. Switch settings to see how much the result changes. The runs happened sequentially, so machine load may also explain differences.</p><p>600 is the largest shared sample. Other devices, GPU drivers, app settings and workloads can change the order.</p></div>
+      <div><h3>Independent checks</h3><p>Each frame advances the input by 10°. For point <i>j</i> out of <i>N</i>, let <i>a</i> = 2π<i>j</i>/<i>N</i> and let <i>φ</i> be the phase in radians.</p><div class="math">x = 256 + 190 sin(a + φ)<br>y = 256 + 142 sin(2φ − 2a)<br>z = 60 cos(3a) &nbsp;·&nbsp; OBJ only</div></div>
+    </div>
+    <details><summary>What changed in the pLabs editor?</summary>
+      <p>Use <b>Paint frame</b> for a complete sweep of a compatible construction. For BN1 through BN600 use Steps 1, start 0 and end 599. The original loop tests the previous point before advancing. BN0 stays in place. <b>PaintV..X</b> keeps its 100 ms delay per point and handles custom expressions and image brushes.</p>
+      <p><b>WebGL preview · va11</b> opens the 600-point animation. <b>Read X/Y/Z</b> previews supported expressions from the current input fields. This preview uses flat points and the X/Y projection. It retains Z in the buffer and leaves the original BN elements in place. The editable painter batches coordinate and style work before applying sphere textures. <a href="record-checks.json">Rounded coordinate checks</a> covered 22,200 records and 600 extra cases near rounding boundaries. A separate offline editor test checked 600 textured spheres, X/Y/Z coordinates, the 1:2 clock, the original single-point control and a reload. <a href="editor-checks.json">Read the editor checks</a> or <a href="native/render-va11.js">inspect the renderer</a>.</p>
+    </details>
+    <p class="note">pLabs Entertainment publishes these measurements for reproducibility. No vendor or independent lab has certified them. The TouchDesigner Script SOP measures native point generation separately. Its cook time cannot establish a Chromium callback rate.</p>
+  </section>
+  <section id="download"><h2>Reproduce the run</h2><p class="intro">The data links follow the selected Canvas setting. The repository includes pinned dependencies, both result sets, a scoring script and the native TouchDesigner script.</p>
+    <div class="links"><a class="dark" href="https://github.com/funebra/math-art-engine/tree/main/benchmarks/va11#reproduce-the-run">Instructions ↗</a><a id="scoresLink" href="data/scores.csv" download>Scores CSV ↓</a><a id="framesLink" href="data/frames.csv" download>Raw intervals ↓</a><a id="obsLink" href="data/observations.json" download>Observations ↓</a><a href="https://github.com/funebra/math-art-engine/tree/main/benchmarks/va11">Code &amp; coordinates ↗</a></div>
+  </section>
+</main>
+<footer><div class="wrap">FUNEBRA™ &nbsp; / &nbsp; pLabs Entertainment <a href="https://plabsfill.com/engine/geometry98/">Open Geometry98 ↗</a></div></footer>
+<script src="snapshot.js"></script><script src="report.js"></script>
+</body></html>

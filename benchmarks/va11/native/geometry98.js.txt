@@ -1,0 +1,224 @@
+// Source: https://plabsfill.com/engine/geometry98/
+(function () {
+  'use strict';
+
+  const bnSnaps = new WeakMap();
+
+  // Capture only the properties we intend to modify
+  function captureTargeted(bn, props) {
+    if (!bn) return;
+    let rec = bnSnaps.get(bn);
+    if (!rec) {
+      rec = { styles: {}, children: Array.from(bn.childNodes) };
+      bnSnaps.set(bn, rec);
+    }
+    props.forEach(p => {
+      if (!(p in rec.styles)) {
+        rec.styles[p] = {
+          value: bn.style.getPropertyValue(p),
+          priority: bn.style.getPropertyPriority(p)
+        };
+      }
+    });
+  }
+
+  function restoreBN(bn) {
+    const rec = bnSnaps.get(bn);
+    if (!rec) return false;
+
+    // Restore only the properties we captured
+    for (const [prop, data] of Object.entries(rec.styles)) {
+      if (data.value) {
+        bn.style.setProperty(prop, data.value, data.priority);
+      } else {
+        bn.style.removeProperty(prop);
+      }
+    }
+
+    // Strict child identity verification
+    const children = Array.from(bn.childNodes);
+    const preserved =
+      children.length === rec.children.length &&
+      children.every((node, i) => node === rec.children[i]);
+
+    // Release snapshot after successful restoration
+    if (preserved) bnSnaps.delete(bn);
+
+    return preserved;
+  }
+
+  function normalizeUrl(raw) { return resolveImage(raw); }
+
+  function isValidLength(val) {
+    if (val == null || val === '') return true;
+    const s = String(val).trim();
+    // Reject negatives and bare numbers; require unit or percentage
+    if (!/^\d*\.?\d+(px|em|rem|%|vh|vw|vmin|vmax)$/.test(s)) return false;
+    return CSS.supports('width', s);
+  }
+
+  function setBNImage(bn, rawUrl, width, height, clearText = false) {
+    if (!bn) return false;
+    const url = normalizeUrl(rawUrl);
+    if (!url) return false;
+    if (url && !CSS.supports('background-image', `url("${url}")`)) return false;
+    if (!isValidLength(width) || !isValidLength(height)) return false;
+
+    const props = ['background-image', 'background-size', 'background-repeat'];
+    if (width) props.push('width');
+    if (height) props.push('height');
+    if (clearText) props.push('color');
+
+    captureTargeted(bn, props);
+
+    if (url) {
+      bn.style.setProperty('background-image', `url("${url}")`, 'important');
+      bn.style.setProperty('background-size', 'contain', 'important');
+      bn.style.setProperty('background-repeat', 'no-repeat', 'important');
+    }
+    if (width) bn.style.setProperty('width', width, 'important');
+    if (height) bn.style.setProperty('height', height, 'important');
+    if (clearText) bn.style.setProperty('color', 'transparent', 'important');
+    return true;
+  }
+
+  // Native background handler integration intentionally deferred until actual source is recovered.
+  function resolveImage(raw) {
+    if (typeof raw !== 'string') return null;
+    let s = raw.trim();
+    const css = /^url\(\s*(?:"([^"\r\n]*)"|'([^'\r\n]*)'|([^()\s]+))\s*\)$/i.exec(s);
+    if (css) s = css[1] ?? css[2] ?? css[3];
+    else if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) s = s.slice(1,-1);
+    if (!/^(?:https?:\/\/|\.\.?\/|\/)/i.test(s) || /[\x00-\x20"'\\]/.test(s)) return null;
+    try {
+      const u = new URL(s, document.baseURI);
+      if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password) return null;
+      return u.href;
+    } catch { return null; }
+  }
+  function pixelLength(value) {
+    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) return value + 'px';
+    if (typeof value === 'string') {
+      const s = value.trim();
+      if (/^\d*\.?\d+$/.test(s) && Number.isFinite(Number(s))) return Number(s) + 'px';
+      if (s && isValidLength(s)) return s;
+    }
+    throw new Error('Invalid native image dimension');
+  }
+
+  // Public API for testing
+  window.BN_PROPERTIES_0001 = {
+    version: '0.3.2',
+    setBNImage,
+    restoreBN,
+    normalizeUrl,
+    isValidLength,
+    pixelLength
+  };
+
+  console.log('BN-PROPERTIES-0001 v0.3.2 loaded (in-memory)');
+})();
+
+const g98Cycles = (() => {
+         let angle = 0, render = null;
+         const sine = degrees => degrees === 180 ? 0 : Math.sin(degrees * Math.PI / 180);
+         // The aliases share their original storage, including the idle value of iu.
+         Object.defineProperties(window, {
+            xo: { configurable:true, get:()=>u,  set:v=>{ u=v; } },
+            yo: { configurable:true, get:()=>zx, set:v=>{ zx=v; } },
+            zo: { configurable:true, get:()=>iu, set:v=>{ iu=v; } },
+            sweepDeg: { configurable:true, get:()=>ob ? angle : 0 },
+            sweepOsc: { configurable:true, get:()=>sine(window.sweepDeg) },
+            turnOsc:  { configurable:true, get:()=>sine(window.uz) }
+         });
+         return {
+            paint(from, to, limit) {
+               // The legacy loop tests the previous o, then advances and paints.
+               // Sample once per BN, reserving 360 degrees for the next reset.
+               const stride = to - from;
+               const count = stride > 0 ? ob + Math.floor((limit - from) / stride) : 0;
+               angle = Number.isSafeInteger(count) && count > 0 ? 360 * (ob - 1) / count : 0;
+            },
+            observe(fn) { render = fn; },
+            refresh() { if (render) render(); }
+         };
+      })();
+
+function mvx() {
+
+
+         if (eLoop.checked = 'true' && steps.value >= 0) { ; status = x; }
+         const g98Limit = Math.floor(eval(stpEnd.value) / eval(steps.value));
+         if (o <= g98Limit) {
+            const g98From = o;
+            o = o + eval(eval(stpStart.value) + eval(steps.value)); m = 'bn' + o; oo.innerText = o; ob = ob + 1; isId += 1; u += 1;
+            iu = u * 3; zx = zx + 1 * 2;
+            g98Cycles.paint(g98From, o, g98Limit);
+            i = i - eval(steps.value);
+            iCount += 3.1415;
+            rad = iCount * deg2radians;
+            with (Math) {
+               costheta = cos(rad);
+               sintheta = sin(rad);
+               x = x + costheta;
+               y = y + sintheta;
+               if (chk.checked == true) {
+                  document.getElementById(m).style.zIndex = o;
+
+                  var g98literal=clor.value.trim().replace(/^["']|["']$/g,"");
+                  var g98rgb=clor.value.substring(1,4)==='rgb';
+                  var g98css=CSS.supports("color",g98literal);
+                  if (g98rgb || g98css) {
+                     document.getElementById(m).innerHTML = eval(itext.value);
+                     document.getElementById(m).style.fontSize = '14pt';
+                     document.getElementById(m).style.color = g98css ? g98literal : eval(clor.value);
+                     //document.getElementById(m).style.width = eval(wL.value); document.getElementById(m).style.height = eval(hT.value);
+                  }
+
+                  // v0.3.2: inside native iteration, before any image child replacement.
+                  var bnImageUrl = BN_PROPERTIES_0001.normalizeUrl(clor.value);
+                  if (bnImageUrl) {
+                     // Retain original trusted local dimension-expression evaluation.
+                     // Never evaluate the URL itself. Numeric legacy results mean px.
+                     var bnWidth = BN_PROPERTIES_0001.pixelLength(
+                        BN_PROPERTIES_0001.isValidLength(wL.value) && wL.value.trim() ? wL.value : eval(wL.value));
+                     var bnHeight = BN_PROPERTIES_0001.pixelLength(
+                        BN_PROPERTIES_0001.isValidLength(hT.value) && hT.value.trim() ? hT.value : eval(hT.value));
+                     if (!BN_PROPERTIES_0001.setBNImage(document.getElementById(m), bnImageUrl, bnWidth, bnHeight, true)) {
+                        throw new Error('BN image rejected: ' + m);
+                     }
+                  }
+                  document.getElementById(m).style.top = eval(scodeY.value);
+                  document.getElementById(m).style.left = eval(scodeX.value);
+                  // va00: optional Z. A blank field leaves the legacy record intact.
+                  var zExpression = document.getElementById('scodeZ').value.trim();
+                  var zStatus = document.getElementById('scodeZStatus');
+                  var zPoint = document.getElementById(m);
+                  var zThird;
+                  if (zExpression === '') {
+                     delete zPoint.dataset.z;
+                     zStatus.textContent = '';
+                     zThird = round(eval(m).style.left.substring(0, eval(m).style.left.length - 2));
+                  } else {
+                     try {
+                        var zValue = Number(eval(zExpression));
+                        if (!Number.isFinite(zValue)) throw new Error('Z must be finite');
+                        zPoint.dataset.z = String(zValue);
+                        zThird = zValue;
+                        zStatus.textContent = '';
+                     } catch (zError) {
+                        delete zPoint.dataset.z;
+                        zStatus.textContent = 'Z error at BN' + o + ': ' + zError.message;
+                        console.error('Geometry98 scodeZ:', zError);
+                        // Reset the painter so a corrected expression can start afresh.
+                        o = 0; x = 0; i = 600; y = 0; ob = 0; u = 0; iu = 600; zx = 0;
+                        return; // Do not record this point or schedule another paint step.
+                     }
+                  }
+                  if(typeof window.g98BeforeBNPaint==="function") zThird=window.g98BeforeBNPaint(zPoint,ob===1,g98rgb||g98css,zThird);
+                  if(window.g98BallPaint) window.g98BallPaint(zPoint,ob===1,g98rgb||g98css);
+                  isIndex[isId] = round(eval(m).style.top.substring(0, eval(m).style.top.length - 2)) + ',' + round(eval(m).style.left.substring(0, eval(m).style.left.length - 2)) + ',' + zThird;
+               }
+            }; setTimeout("mvx()", 100);
+         } else { o = 0; x = 0; i = 600; y = 0; ob = 0; u = 0; iu = 600; zx = 0; }
+      }
